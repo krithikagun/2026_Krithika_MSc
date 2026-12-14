@@ -25,17 +25,18 @@ v = W[np.isfinite(W)]
 cmap = plt.get_cmap("jet").copy()
 cmap.set_bad(cmap(0.0))
 
-fig, ax = plt.subplots(figsize=(16, 7))
+fig, ax = plt.subplots(figsize=(16, 8.5))
 ax.pcolormesh(X, Z, np.ma.masked_invalid(W), shading="nearest", cmap=cmap, vmin=np.percentile(v, 2),
               vmax=np.percentile(v, 98))
 for navn, (x0, x1, z0, z1), farge in REGIONER:
-    ax.add_patch(Rectangle((x0, z0), x1 - x0, z1 - z0, fill=False, edgecolor=farge, lw=2,
+    ax.add_patch(Rectangle((x0, z0), x1 - x0, z1 - z0, fill=False, edgecolor=farge, lw=3,
                            ls="--" if navn == "Large Box" else "-", label=navn))
 th = np.radians(np.linspace(THETA_MIN, THETA_MAX, 200))
-ax.plot(np.r_[0, R_MAX * np.sin(th), 0], np.r_[0, -R_MAX * np.cos(th), 0], color="lime", lw=2,
+ax.plot(np.r_[0, R_MAX * np.sin(th), 0], np.r_[0, -R_MAX * np.cos(th), 0], color="lime", lw=3,
         label="Detection Area")
 ax.set_xlim(-130, 130); ax.set_ylim(-82, 2); ax.set_aspect("equal")
-ax.set_xlabel("x (m)"); ax.set_ylabel("z (m)"); ax.set_title("Ping 305 with the regions in Table 4.1")
-ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=10, facecolor="0.7")
+ax.set_xlabel("x (m)", fontsize=16); ax.set_ylabel("z (m)", fontsize=16)
+ax.tick_params(labelsize=14)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=4, fontsize=15, facecolor="0.7")
 plt.tight_layout()
 plt.savefig(FIG_DIR / "fig_regioner_ping305.png", dpi=200, bbox_inches="tight")

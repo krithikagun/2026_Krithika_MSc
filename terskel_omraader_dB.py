@@ -26,7 +26,8 @@ for navn, (x0, x1, z0, z1), farge in OMRAADER:
     res = raa - np.array([np.nanmedian(data[:, i - K:i], axis=1) for i in PINGS_UTEN])
     verdier.append((navn, farge, [raa[np.isfinite(raa)], res[np.isfinite(res)]]))
 
-fig, axes = plt.subplots(1, 2, figsize=(16, 6))
+plt.rcParams.update({"font.size": 14})
+fig, axes = plt.subplots(2, 1, figsize=(11, 11))
 for j, (ax, tittel, xlabel, typ) in enumerate([
         (axes[0], "(a) Raw echo strength", "Echo strength (dB)", "rå"),
         (axes[1], "(b) Residual", "Residual (dB)", "residual")]):
@@ -40,7 +41,7 @@ for j, (ax, tittel, xlabel, typ) in enumerate([
     ax.plot([], [], color="gray", lw=2, ls="--", label=rf"$\mu+{N_SIGMA}\sigma$")
     ax.set_title(tittel)
     ax.set_xlabel(xlabel); ax.set_ylabel("Density")
-    ax.legend(fontsize=8); ax.grid(True, alpha=0.3)
+    ax.legend(fontsize=12); ax.grid(True, alpha=0.3)
 
 plt.tight_layout()
 plt.savefig(FIG_DIR / "fig_terskel_omraader.png", dpi=150, bbox_inches="tight")

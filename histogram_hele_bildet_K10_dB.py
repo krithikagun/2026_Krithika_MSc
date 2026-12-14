@@ -24,7 +24,8 @@ def residualer(pinger):
     return np.concatenate(res)
 
 def plot_4panel(R_bg, R_gas, mu, sigma, label_bg, label_gas, filename):
-    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+    plt.rcParams.update({"font.size": 14})
+    fig, axes = plt.subplots(4, 1, figsize=(11, 18))
     axes = axes.ravel()
 
     all_r = np.concatenate([R_bg, R_gas])
@@ -39,7 +40,7 @@ def plot_4panel(R_bg, R_gas, mu, sigma, label_bg, label_gas, filename):
     ax1.axvline(mu, color="green", lw=1.5, ls="--", label=r"$\mu$")
     ax1.set_xlabel("Residual (dB)"); ax1.set_ylabel("Density")
     ax1.set_title("(a) All pixels")
-    ax1.legend(fontsize=8, loc="upper left"); ax1.grid(True, alpha=0.3)
+    ax1.legend(fontsize=12, loc="upper left"); ax1.grid(True, alpha=0.3)
 
     for ax, n, bokstav in [(axes[1], 2, "b"), (axes[2], 3, "c"), (axes[3], 4, "d")]:
         Tn = mu + n * sigma
@@ -53,11 +54,12 @@ def plot_4panel(R_bg, R_gas, mu, sigma, label_bg, label_gas, filename):
         ax.axvline(Tn, color="black", lw=2, label=rf"$\mu+{n}\sigma$")
         ax.set_xlabel("Residual (dB)"); ax.set_ylabel("Pixels in the group (%)")
         ax.set_title(rf"({bokstav}) Pixels above $\mu+{n}\sigma$")
-        ax.legend(fontsize=8); ax.grid(True, alpha=0.3)
+        ax.legend(fontsize=12); ax.grid(True, alpha=0.3)
 
     plt.tight_layout()
     plt.savefig(filename, dpi=150, bbox_inches="tight")
     plt.close()
+    plt.rcParams.update({"font.size": 10})
 
 
 R_uten = residualer(range(270, 282))

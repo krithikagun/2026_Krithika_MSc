@@ -119,7 +119,8 @@ def projeksjon(maske3d, akse_verdier, kanter):
     np.add.at(teller, (rad, p), 1)
     return teller
 
-fig, axes = plt.subplots(1, 2, figsize=(16, 6))
+plt.rcParams.update({"font.size": 13})
+fig, axes = plt.subplots(2, 1, figsize=(12, 10))
 for ax, akse, kanter, ylab, tittel in [
         (axes[0], Z_sub, z_kant, "z (m)", "(a) Depth over time"),
         (axes[1], X_sub, x_kant, "x (m)", "(b) Across track position over time")]:
@@ -137,6 +138,7 @@ axes[1].legend(handles=[Patch(color="red", label="Detected as gas"),
                         Patch(color="darkgray", label="Above threshold, not gas")], loc="upper left")
 plt.tight_layout()
 plt.savefig(FIG_DIR / "fig_klustring_tid.png", dpi=150, bbox_inches="tight")
+plt.rcParams.update({"font.size": 10})
 
 
 i = VIS_PING - PING0

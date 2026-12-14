@@ -92,19 +92,20 @@ fig1.savefig(FIG_DIR / "k_sensitivity_score_profiler_mean.png", dpi=150, bbox_in
 plt.close(fig1)
 
 # figur: stabilitet mot K, mean og median
-fig2, axes2 = plt.subplots(1, 3, figsize=(15, 4.8), sharey=True)
+fig2, axes2 = plt.subplots(3, 1, figsize=(10, 13), sharex=True, sharey=True)
 for ax2, (title, idx_func), col in zip(axes2, strategies, ["royalblue", "firebrick", "seagreen"]):
     d_med  = [goodness_delta(np.nanmedian, idx_func, K) for K in K_GOODNESS]
     d_mean = [goodness_delta(np.nanmean,   idx_func, K) for K in K_GOODNESS]
-    ax2.plot(K_GOODNESS, d_med,  "o-",  color=col, linewidth=2, markersize=5, label="Median")
-    ax2.plot(K_GOODNESS, d_mean, "s--", color="black", linewidth=1.3, markersize=4, label="Mean")
-    ax2.set_title(title, fontsize=11)
-    ax2.set_xlabel("K (number of pings in the background)", fontsize=11)
-    ax2.set_xticks(list(range(1, 21, 2)) + [20])
+    ax2.plot(K_GOODNESS, d_med,  "o-",  color=col, linewidth=2, markersize=6, label="Median")
+    ax2.plot(K_GOODNESS, d_mean, "s--", color="black", linewidth=1.5, markersize=5, label="Mean")
+    ax2.set_title(title, fontsize=14)
+    ax2.set_ylabel("Average change in the background\nfrom one ping to the next", fontsize=12)
+    ax2.ticklabel_format(axis="y", style="sci", scilimits=(0, 0))
+    ax2.tick_params(labelsize=12)
+    ax2.legend(fontsize=12)
     ax2.grid(True, alpha=0.3)
-axes2[0].legend(fontsize=10)
-axes2[0].set_ylabel("Average change in the background\nfrom one ping to the next", fontsize=11)
-axes2[0].ticklabel_format(axis="y", style="sci", scilimits=(0, 0))
+axes2[-1].set_xlabel("K (number of pings in the background)", fontsize=13)
+axes2[-1].set_xticks(K_GOODNESS)
 plt.tight_layout()
 fig2.savefig(FIG_DIR / "k_goodness_mean_median.png", dpi=150, bbox_inches="tight")
 plt.close(fig2)

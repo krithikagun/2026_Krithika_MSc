@@ -84,8 +84,13 @@ th = np.radians(np.linspace(THETA_MIN, THETA_MAX, 200))
 print(f"Ping {ping_nrs[SHOW_PING]}, Plume Box:")
 for VIS in ["boks", "hele"]:
     if VIS == "boks":
-        fig, axes = plt.subplots(2, 4, figsize=(24, 10)); axes = axes.ravel(); axes[-1].axis("off")
+        plt.rcParams.update({"font.size": 9, "axes.titlesize": 9})
+        fig = plt.figure(figsize=(6.3, 8.4))
+        gs = fig.add_gridspec(3, 6, hspace=0.35, wspace=0.9)
+        plass = [(0, 1), (0, 3), (1, 0), (1, 2), (1, 4), (2, 1), (2, 3)]
+        axes = [fig.add_subplot(gs[r, c:c + 2]) for r, c in plass]
     else:
+        plt.rcParams.update({"font.size": 10, "axes.titlesize": "large"})
         fig, axes = plt.subplots(7, 1, figsize=(14, 28))
     vmax = np.nanpercentile(np.abs(Rg[box_g]), 99)
     paneler = [("(a) Residual", Rg, dict(cmap="RdBu_r", vmin=-vmax, vmax=vmax)),
@@ -99,16 +104,21 @@ for VIS in ["boks", "hele"]:
     for ax, bokstav, (tittel, A, kw) in zip(axes, "abcdefgh", paneler):
         im = ax.imshow(A, origin="lower", extent=ext, aspect="equal", interpolation="nearest", **kw)
         t = tittel if tittel.startswith("(") else f"({bokstav}) {tittel}"
-        ax.set_title(t); ax.set_xlabel("x (m)"); ax.set_ylabel("z (m)")
+        ax.set_title(t); ax.set_xlabel("x (m)")
+        if VIS == "hele" or bokstav in "acf":
+            ax.set_ylabel("z (m)")
         if VIS == "boks":
             ax.set_xlim(X_MIN, X_MAX); ax.set_ylim(Z_MIN, Z_MAX)
         else:
             ax.plot(np.r_[0, R_MAX*np.sin(th), 0], np.r_[0, -R_MAX*np.cos(th), 0], color="cyan", lw=1, ls="--")
-        if bokstav == "a":
+        if bokstav == "a" and VIS == "boks":
+            fig.colorbar(im, cax=ax.inset_axes([1.05, 0, 0.08, 1]))
+        elif bokstav == "a":
             plt.colorbar(im, ax=ax, label="Residual (dB)")
-    plt.tight_layout()
+    if VIS == "hele":
+        plt.tight_layout()
     ut = FIG_DIR / f"detector_pipeline_{VIS}_meter.png"
-    fig.savefig(ut, dpi=150, bbox_inches="tight"); plt.close(fig)
+    fig.savefig(ut, dpi=300 if VIS == "boks" else 150, bbox_inches="tight"); plt.close(fig)
 
 farger = ["royalblue", "firebrick", "seagreen", "darkorange", "mediumpurple"]
 for navn, paneler in [("boks", ["Plume Box"]), ("hele", ["Whole Image", "Detection Area"])]:
